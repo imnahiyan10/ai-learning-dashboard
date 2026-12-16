@@ -9,7 +9,21 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:linear-gradient(120deg,#142d4e,#2563a6);color:#fff;padding:30px max(20px,calc((100% - 1180px)/2))}
 header h1{margin:0 0 6px;font-size:clamp(25px,4vw,36px)}header p{margin:0;color:#dbeafe}
-main{max-width:1180px;margin:24px auto;padding:0 18px 50px}
+main{max-width:1440px;margin:24px auto;padding:0 18px 50px}
+.dashboard-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+.course-sidebar{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.course-sidebar h2{margin:0 0 4px}.course-sidebar .small{margin:0 0 12px}
+.course-nav-week{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden;background:#fff}
+.course-nav-week summary{cursor:pointer;padding:10px;font-weight:700;display:flex;justify-content:space-between;gap:8px;list-style:none;font-size:13px}
+.course-nav-week summary::-webkit-details-marker{display:none}
+.course-nav-days{display:grid;gap:4px;padding:0 6px 7px}
+.course-nav-day{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;background:#f7f9fc;color:var(--ink);border:1px solid transparent;padding:8px;border-radius:8px;font-size:12px;font-weight:550;line-height:1.35}
+.course-nav-day:hover{background:#edf3ff}.course-nav-day.active{background:#e8f0ff;border-color:#8fb5ff;color:#1746a2}
+.course-nav-day .nav-status{flex:0 0 17px;text-align:center;font-weight:800}.course-nav-day .nav-topic{flex:1}
+.course-nav-day.completed .nav-status{color:var(--green)}
+.dashboard-content{min-width:0}
+@media(max-width:900px){.dashboard-layout{grid-template-columns:1fr}.course-sidebar{position:relative;top:auto;max-height:360px}}
+@media(max-width:560px){main{padding:0 10px 36px}.course-sidebar{max-height:300px}}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
 .stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:3px}
@@ -44,6 +58,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
   <p>24-week journey · 30 minutes a day · Learn by building</p>
 </header>
 <main>
+  <div class="dashboard-layout">
+    <aside class="course-sidebar" aria-label="Course navigation">
+      <h2>Course contents</h2>
+      <p class="small">Choose any week or day to jump to its lesson.</p>
+      <div id="courseNav"></div>
+    </aside>
+    <div class="dashboard-content">
   <section class="grid">
     <div class="card stat"><small>Overall progress</small><strong id="pct">0%</strong><div class="progress"><span id="bar"></span></div><div class="small" id="lessonCount">0 of 168 lessons completed</div></div>
     <div class="card stat"><small>Current position</small><strong id="position">Week 1 · Day 1</strong><div class="small">Based on completed lessons</div></div>
@@ -99,6 +120,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
       <button class="danger" id="resetBtn">Reset all progress</button>
     </div>
   </section>
+    </div>
+  </div>
   <footer>AI/ML Learning Programme · Personal tracker · 24 weeks · 168 lesson-days</footer>
 </main>
 <script>
@@ -419,6 +442,7 @@ _result if _result else 'Code ran successfully. (No printed output.)'`);
  panel.appendChild(section);
 }
 function showGuide(wi,di){
+ activeLessonIndex=wi*7+di;renderCourseNav();
  const topic=weeks[wi][1][di], panel=document.getElementById('lessonGuide'), idx=wi*7+di;
  const links=resourceSets[wi].map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>`).join(' · ');
  const colab='https://colab.research.google.com/';
@@ -499,7 +523,20 @@ function renderRoadmap(){
 }
 function renderChecks(id,names,values,kind,extras=[]){let root=document.getElementById(id);root.innerHTML="";names.forEach((name,i)=>{let label=document.createElement("label");label.className="check";label.innerHTML=`<input type="checkbox" ${values[i]?"checked":""}><span><b>${name}</b><br><span class="small">${extras[i]||""}</span></span>`;label.querySelector("input").addEventListener("change",e=>{state[kind][i]=e.target.checked;save()});root.appendChild(label)})}
 function fillSelect(){let s=document.getElementById("lessonSelect"),current=s.value;s.innerHTML="";weeks.forEach((w,wi)=>w[1].forEach((name,di)=>{let idx=wi*7+di;if(!state.done[idx]){let o=document.createElement("option");o.value=idx;o.textContent=`Week ${wi+1} · Day ${di+1} — ${name}`;s.appendChild(o)}}));if([...s.options].some(o=>o.value===current))s.value=current;document.getElementById("completeBtn").disabled=!s.options.length}
-function render(){renderStats();renderRoadmap();renderChecks("projects",projects,state.projects,"projects",projectWeeks);renderChecks("certificates",certs,state.certs,"certs");fillSelect();["strengths","weaknesses","nextSteps"].forEach(k=>document.getElementById(k).value=state[k]||"")}
+let activeLessonIndex=0;
+function renderCourseNav(){
+ const nav=document.getElementById('courseNav');if(!nav)return;
+ nav.innerHTML=weeks.map((week,wi)=>{
+  const completed=week[1].filter((_,di)=>state.done[wi*7+di]).length;
+  const open=wi===Math.floor(activeLessonIndex/7);
+  return '<details class="course-nav-week" '+(open?'open':'')+'><summary><span>Week '+(wi+1)+': '+esc(week[0])+'</span><span class="tag">'+completed+'/7</span></summary><div class="course-nav-days">'+week[1].map((day,di)=>{
+   const idx=wi*7+di,done=!!state.done[idx],active=idx===activeLessonIndex;
+   return '<button type="button" class="course-nav-day '+(done?'completed ':'')+(active?'active':'')+'" data-week="'+wi+'" data-day="'+di+'" aria-current="'+(active?'page':'false')+'"><span class="nav-status">'+(done?'✓':'○')+'</span><span class="nav-topic">Day '+(di+1)+' — '+esc(day)+'</span></button>';
+  }).join('')+'</div></details>';
+ }).join('');
+ nav.querySelectorAll('[data-week][data-day]').forEach(btn=>btn.addEventListener('click',()=>showGuide(Number(btn.dataset.week),Number(btn.dataset.day))));
+}
+function render(){renderStats();renderCourseNav();renderRoadmap();renderChecks("projects",projects,state.projects,"projects",projectWeeks);renderChecks("certificates",certs,state.certs,"certs");fillSelect();["strengths","weaknesses","nextSteps"].forEach(k=>document.getElementById(k).value=state[k]||"")}
 document.getElementById("lessonSelect").addEventListener("change",e=>{let idx=Number(e.target.value);if(Number.isInteger(idx)){showGuide(Math.floor(idx/7),idx%7)}});
 document.getElementById("completeBtn").textContent="Open lesson";document.getElementById("completeBtn").addEventListener("click",()=>{let idx=Number(document.getElementById("lessonSelect").value);if(Number.isInteger(idx)&&idx>=0)showGuide(Math.floor(idx/7),idx%7)});
 ["strengths","weaknesses","nextSteps"].forEach(k=>document.getElementById(k).addEventListener("input",e=>{state[k]=e.target.value;save()}));
