@@ -483,7 +483,8 @@ print("Online:", is_online)</textarea><div class="actions"><button type="button"
  } else {
  renderFullCourseLesson(wi,di,idx,panel);
  }
- addExtraCodeWorkspace(panel,idx);\n panel.scrollIntoView({behavior:'smooth',block:'start'});
+ addExtraCodeWorkspace(panel,idx);
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderRoadmap(){
  const root=document.getElementById("roadmap");root.innerHTML="";
