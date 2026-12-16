@@ -157,7 +157,7 @@ const certs=["Kaggle Python","Kaggle Pandas","IBM SkillsBuild AI credential","El
 const defaults={done:Array(168).fill(false),projects:Array(5).fill(false),certs:Array(8).fill(false),strengths:"",weaknesses:"",nextSteps:""};
 let state=load();
 function load(){try{const s=JSON.parse(localStorage.getItem("aiLearningDashboardV1"));return s?{...defaults,...s}:structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
-function save(){localStorage.setItem("aiLearningDashboardV1",JSON.stringify(state));document.getElementById("savedStatus").textContent="Saved in this browser · "+new Date().toLocaleTimeString();renderStats()}
+function save(){localStorage.setItem("aiLearningDashboardV1",JSON.stringify(state));document.getElementById("savedStatus").textContent="Saved in this browser · "+new Date().toLocaleTimeString();renderStats();renderCourseNav()}
 function doneCount(){return state.done.filter(Boolean).length}
 function renderStats(){let n=doneCount(),pct=Math.round(n/168*100),first=state.done.findIndex(x=>!x),w=first<0?24:Math.floor(first/7)+1,d=first<0?7:first%7+1;document.getElementById("pct").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";document.getElementById("lessonCount").textContent=n+" of 168 lessons completed";document.getElementById("position").textContent=first<0?"Completed!":`Week ${w} · Day ${d}`;document.getElementById("projectCount").textContent=state.projects.filter(Boolean).length+" / 5";document.getElementById("certCount").textContent=state.certs.filter(Boolean).length}
 const resourceSets = [
