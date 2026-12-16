@@ -380,10 +380,13 @@ function addExtraCodeWorkspace(panel,lessonIndex){
   const area=document.createElement('textarea');area.className='code-editor';area.spellcheck=false;area.placeholder='Write Python code here...';area.value=value||'';
   const actions=document.createElement('div');actions.className='actions';
   const run=document.createElement('button');run.type='button';run.textContent='Run Python code';
+  const remove=document.createElement('button');remove.type='button';remove.textContent='Delete editor';remove.className='secondary';
   const output=document.createElement('pre');output.className='run-output';output.textContent='Output will appear here.';
   const diagnosis=document.createElement('p');diagnosis.className='small';diagnosis.setAttribute('aria-live','polite');diagnosis.textContent='Errors and suggested fixes will appear here if Python finds a problem.';
-  actions.appendChild(run);wrap.append(label,area,actions,output,diagnosis);list.appendChild(wrap);
-  area.addEventListener('input',()=>{state.extraCodeEditors=state.extraCodeEditors||{};state.extraCodeEditors[lessonIndex]=[...list.querySelectorAll('textarea')].map(x=>x.value);save()});
+  actions.append(run,remove);wrap.append(label,area,actions,output,diagnosis);list.appendChild(wrap);
+  function saveExtraEditors(){state.extraCodeEditors=state.extraCodeEditors||{};state.extraCodeEditors[lessonIndex]=[...list.querySelectorAll('textarea')].map(x=>x.value);save()}
+  area.addEventListener('input',saveExtraEditors);
+  remove.addEventListener('click',()=>{wrap.remove();saveExtraEditors()});
   run.addEventListener('click',async()=>{
    run.disabled=true;run.textContent='Running…';output.className='run-output';diagnosis.textContent='Running your code…';
    try{
