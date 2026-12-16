@@ -415,7 +415,7 @@ _result if _result else 'Code ran successfully. (No printed output.)'`);
  add.addEventListener('click',()=>{createEditor('');state.extraCodeEditors=state.extraCodeEditors||{};state.extraCodeEditors[lessonIndex]=[...list.querySelectorAll('textarea')].map(x=>x.value);save();list.lastElementChild?.querySelector('textarea')?.focus()});
  panel.appendChild(section);
 }
-\nfunction showGuide(wi,di){
+function showGuide(wi,di){
  const topic=weeks[wi][1][di], panel=document.getElementById('lessonGuide'), idx=wi*7+di;
  const links=resourceSets[wi].map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>`).join(' · ');
  const colab='https://colab.research.google.com/';
