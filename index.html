@@ -62,7 +62,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 
   <section class="card">
     <div class="row"><h2>Your daily lesson guide</h2><span class="tag">Learn · Practise · Check</span></div>
-    <p class="small">Choose <b>Open guide</b> beside any lesson. Each guide gives you free learning links, a 30-minute study plan, a practical activity and a quick knowledge check. Use Google Colab so you do not need to install Python.</p>
+    <p class="small">Choose <b>Open guide</b> beside any lesson. Learn the concept, write and run Python directly in this dashboard, complete the assignment and take the quiz. Google Colab is optional for lessons that need larger libraries, notebooks or extra computing power.</p>
     <div id="lessonGuide" class="guide-panel"><h3>Start with Week 1 · Day 1</h3><p>Select <b>Open guide</b> beside a lesson in the roadmap below to see exactly what to study and practise.</p><div class="guide-links"><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Open Google Colab ↗</a><a href="https://www.kaggle.com/learn/python" target="_blank" rel="noopener">Kaggle Learn: Python ↗</a></div></div>
   </section>
 
@@ -227,7 +227,7 @@ const week1ExtraQuiz = [
 ];
 
 function renderWeek1Lesson(di,idx,panel){const m=week1Modules[di];const links=resourceSets[0].map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>`).join(' · ');const extraQuiz=week1ExtraQuiz[di];const allQuiz=[...m.quiz,...extraQuiz];const questions=allQuiz.map((q,i)=>`<div class="quiz-q"><b>${i+1}. ${q[0]}</b>${q[1].map((a,j)=>`<label><input type="radio" name="w1q${i}" value="${j}"> ${esc(a)}</label>`).join('')}</div>`).join('');
- panel.innerHTML=`<div class="row"><h3>Week 1 · Day ${di+1}: ${esc(m.title)}</h3><span class="tag">30-minute interactive lesson</span></div><p><b>Today’s outcome:</b> ${esc(m.goal)}</p><div class="course-section"><h3>1. Learn the concept</h3><p>${esc(m.explain)}</p></div><div class="course-section"><h3>2. Code walkthrough — run Python inside this dashboard</h3><p>${esc(m.walk)}</p><p>Read the example, predict its output, then run it here. Change a value and run it again to see what changes.</p><textarea id="w1ExampleEditor" class="code-editor" spellcheck="false">${esc(m.code)}</textarea><div class="actions"><button type="button" id="w1ExampleRun">Run Python code</button><a class="btn secondary" href="https://colab.research.google.com/" target="_blank" rel="noopener">Open Google Colab ↗</a></div><pre id="w1ExampleOutput" class="run-output">Output will appear here.</pre><p class="small">The browser runner supports core Python. Use Colab for larger libraries, notebooks and GPU-based AI/ML work.</p></div><div class="course-section"><h3>3. Study notes and free resources</h3><p><b>Read these notes first:</b> ${esc(m.explain)}</p><p>For today's topic, make sure you can explain: (1) what it means, (2) why it is useful, (3) what input it uses, (4) what output it produces, and (5) one common mistake. Then use the optional references below if you want another explanation.</p><div class="guide-links">${links}</div><p class="small">You do not need to complete an external course or leave the dashboard to understand today's core lesson. The references are optional extra reading.</p></div><div class="course-section"><h3>4. Practical assignment — practise and run it here</h3><p>${esc(m.task)}</p><textarea id="w1AssignmentEditor" class="code-editor" spellcheck="false">${esc(m.code)}</textarea><div class="actions"><button type="button" id="w1AssignmentRun">Run Python code</button><button type="button" class="secondary" id="w1CopyAssignment">Copy code</button></div><pre id="w1AssignmentOutput" class="run-output">Your assignment output will appear here.</pre><p id="assignmentRunStatus" class="small">Run your assignment code successfully before confirming your attempt.</p><div class="study-note"><b>Check your work:</b> Does your solution answer the task? Can you explain each important line? Did you test changed inputs? Can you explain the result and one limitation? Save your final notebook or copy the code.</div></div><div class="course-section"><h3>5. Knowledge check</h3><p class="small">Answer all ten questions. You need at least 8/10 to pass. You can retry.</p><form id="week1Quiz">${questions}<button type="submit">Submit quiz</button></form><div id="week1QuizResult" class="course-status">Your score will appear here.</div></div><div class="course-section"><h3>6. Completion</h3><label class="check"><input type="checkbox" id="w1Study"> <span>I studied the lesson and ran the example in Colab.</span></label><label class="check"><input type="checkbox" id="w1Task"> <span>I attempted the practical assignment.</span></label><div id="w1Completion" class="course-status">Pass the quiz (4/5) and confirm both tasks to complete this lesson.</div></div>`;
+ panel.innerHTML=`<div class="row"><h3>Week 1 · Day ${di+1}: ${esc(m.title)}</h3><span class="tag">30-minute interactive lesson</span></div><p><b>Today’s outcome:</b> ${esc(m.goal)}</p><div class="course-section"><h3>1. Learn the concept</h3><p>${esc(m.explain)}</p></div><div class="course-section"><h3>2. Code walkthrough — write and run Python here</h3><p>${esc(m.walk)}</p><p>Read the example, predict its output, then run it here. Change a value and run it again to see what changes.</p><textarea id="w1ExampleEditor" class="code-editor" spellcheck="false">${esc(m.code)}</textarea><div class="actions"><button type="button" id="w1ExampleRun">Run Python code</button><a class="btn secondary" href="https://colab.research.google.com/" target="_blank" rel="noopener">Open Google Colab ↗</a></div><pre id="w1ExampleOutput" class="run-output">Output will appear here.</pre><p class="small">The browser runner supports core Python. Colab is optional when you later need larger libraries, notebooks or GPU-based AI/ML work.</p></div><div class="course-section"><h3>3. Study notes and free resources</h3><p><b>Read these notes first:</b> ${esc(m.explain)}</p><p>For today's topic, make sure you can explain: (1) what it means, (2) why it is useful, (3) what input it uses, (4) what output it produces, and (5) one common mistake. Then use the optional references below if you want another explanation.</p><div class="guide-links">${links}</div><p class="small">You do not need to complete an external course or leave the dashboard to understand today's core lesson. The references are optional extra reading.</p></div><div class="course-section"><h3>4. Practical assignment — practise and run it here</h3><p>${esc(m.task)}</p><textarea id="w1AssignmentEditor" class="code-editor" spellcheck="false">${esc(m.code)}</textarea><div class="actions"><button type="button" id="w1AssignmentRun">Run Python code</button><button type="button" class="secondary" id="w1CopyAssignment">Copy code</button></div><pre id="w1AssignmentOutput" class="run-output">Your assignment output will appear here.</pre><p id="assignmentRunStatus" class="small">Run your assignment code successfully before confirming your attempt.</p><div class="study-note"><b>Check your work:</b> Does your solution answer the task? Can you explain each important line? Did you test changed inputs? Can you explain the result and one limitation? Save your final notebook or copy the code.</div></div><div class="course-section"><h3>5. Knowledge check</h3><p class="small">Answer all ten questions. You need at least 8/10 to pass. You can retry.</p><form id="week1Quiz">${questions}<button type="submit">Submit quiz</button></form><div id="week1QuizResult" class="course-status">Your score will appear here.</div></div><div class="course-section"><h3>6. Completion</h3><label class="check"><input type="checkbox" id="w1Study"> <span>I studied the lesson and ran the example in this dashboard.</span></label><label class="check"><input type="checkbox" id="w1Task"> <span>I attempted the practical assignment.</span></label><div id="w1Completion" class="course-status">Pass the quiz (4/5) and confirm both tasks to complete this lesson.</div></div>`;
  const form=document.getElementById('week1Quiz');document.getElementById('w1ExampleRun').addEventListener('click',()=>runDashboardPython('w1ExampleEditor','w1ExampleOutput','w1ExampleRun',idx,false));document.getElementById('w1AssignmentRun').addEventListener('click',()=>runDashboardPython('w1AssignmentEditor','w1AssignmentOutput','w1AssignmentRun',idx,true));document.getElementById('w1CopyAssignment').addEventListener('click',()=>navigator.clipboard?.writeText(document.getElementById('w1AssignmentEditor').value).then(()=>{document.getElementById('assignmentRunStatus').textContent='Code copied.'}).catch(()=>{document.getElementById('assignmentRunStatus').textContent='Select and copy the code manually.'}));if(state.assignmentRuns&&state.assignmentRuns[idx])document.getElementById('assignmentRunStatus').textContent='You have run assignment code successfully in this browser.';form.addEventListener('submit',e=>{e.preventDefault();let score=0;allQuiz.forEach((q,i)=>{if(new FormData(form).get('w1q'+i)===String(q[2]))score++});state.quizScores=state.quizScores||{};state.quizScores[idx]=score;save();document.getElementById('week1QuizResult').innerHTML=`<b>Score: ${score}/5.</b> ${score>=8?'Passed!':'Not passed yet. Review and try again.'}`;update()});
  function update(){const passed=(state.quizScores||{})[idx]>=8,assignmentExecuted=!!(state.assignmentRuns&&state.assignmentRuns[idx]),ready=passed&&assignmentExecuted&&document.getElementById('w1Study').checked&&document.getElementById('w1Task').checked;if(ready&&!state.done[idx]){state.done[idx]=true;save();renderRoadmap();fillSelect()}document.getElementById('w1Completion').textContent=state.done[idx]?'Completed — progress saved in this browser.':(!assignmentExecuted?'Run your assignment code, pass the quiz (8/10), and confirm both tasks.':'Pass with 8/10 and confirm both tasks to complete this lesson.')}
  ['w1Study','w1Task'].forEach(id=>document.getElementById(id).addEventListener('change',update));if(state.done[idx]){document.getElementById('w1Study').checked=true;document.getElementById('w1Task').checked=true;document.getElementById('w1Completion').textContent='Already completed — progress is saved in this browser.'}
@@ -243,7 +243,7 @@ async function runDashboardPython(editorId,outputId,buttonId,lessonIndex,isAssig
   if(!dashboardPyodidePromise){dashboardPyodidePromise=(async()=>{if(!window.loadPyodide){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Could not load Pyodide. Check your internet connection.'));document.head.appendChild(sc)});}return await window.loadPyodide();})();}
   const py=await dashboardPyodidePromise;py.globals.set('_dashboard_code',editor.value);
   const result=await py.runPythonAsync(`import sys, io, traceback\n_dashboard_out = io.StringIO()\n_dashboard_old = sys.stdout\nsys.stdout = _dashboard_out\n_dashboard_error = ''\ntry:\n    exec(compile(_dashboard_code, '<dashboard>', 'exec'), globals())\nexcept Exception:\n    _dashboard_error = traceback.format_exc()\nfinally:\n    sys.stdout = _dashboard_old\n_dashboard_result = _dashboard_out.getvalue()\nif _dashboard_error:\n    _dashboard_result += ('\\n' if _dashboard_result else '') + _dashboard_error\n_dashboard_result if _dashboard_result else 'Code ran successfully. (No printed output.)'`);
-  out.textContent=result;const failed=String(result).includes('Traceback (most recent call last)');out.className='run-output'+(failed?' error':'');
+  const failed=String(result).includes('Traceback (most recent call last)');out.textContent=failed?String(result)+'\\n\\n'+explainPythonError(result):result;out.className='run-output'+(failed?' error':'');
   if(isAssignment&&!failed){state.assignmentRuns=state.assignmentRuns||{};state.assignmentRuns[lessonIndex]=true;save();const check=document.getElementById('fcTask');if(check)check.dispatchEvent(new Event('change',{bubbles:true}));const w1check=document.getElementById('w1Task');if(w1check)w1check.dispatchEvent(new Event('change',{bubbles:true}));const status=document.getElementById('assignmentRunStatus');if(status)status.textContent='Code executed successfully. Now review the assignment checklist and confirm your attempt.';}
  }catch(err){out.textContent=err.message||String(err);out.className='run-output error';}
  finally{btn.disabled=false;btn.textContent='Run Python code';}
@@ -345,7 +345,63 @@ function renderFullCourseLesson(wi,di,idx,panel){
  }
 }
 
-function showGuide(wi,di){
+
+function explainPythonError(tracebackText){
+ const lines=String(tracebackText).trim().split('\\n');
+ const last=lines[lines.length-1]||'';
+ const type=(last.match(/^([A-Za-z_][A-Za-z0-9_]*Error|[A-Za-z_][A-Za-z0-9_]*Exception):/)||[])[1]||'Python error';
+ const detail=last.replace(/^[A-Za-z_][A-Za-z0-9_]*(?:Error|Exception):\\s*/,'');
+ const help={
+  SyntaxError:'Python could not understand the code structure. Check spelling, missing colons (:), brackets, commas and quotation marks.',
+  IndentationError:'The spaces at the start of a line are inconsistent. Align code blocks and use four spaces for each indentation level.',
+  NameError:'The code uses a name that Python does not know. Check the variable or function spelling and make sure it is defined before use.',
+  TypeError:'An operation received a value of the wrong type. Check whether you are combining text, numbers or other data types correctly.',
+  ValueError:'The value has the right general type but is not acceptable for this operation. Check the value and its format.',
+  ZeroDivisionError:'A number was divided by zero. Check the denominator before dividing.',
+  IndexError:'The code requested a list or sequence position that does not exist. Check the list length and remember that indexes start at 0.',
+  KeyError:'A dictionary key was not found. Check the exact key spelling or use dict.get() when a key may be missing.',
+  ModuleNotFoundError:'Python could not find an imported library. This browser runner has a limited set of packages; use Colab for larger third-party libraries.',
+  ImportError:'Python could not import the requested item. Check the library name and whether that package is available in this runtime.'
+ };
+ return 'Error type: '+type+'\\nWhat it means: '+(help[type]||'Python stopped because of the error shown above. Read the final traceback line first, then check the file and line mentioned immediately above it.')+'\\nError detail: '+detail+'\\nTip: Fix the first reported error, run the code again, and then check whether another error remains.';
+}
+function addExtraCodeWorkspace(panel,lessonIndex){
+ const section=document.createElement('div');section.className='course-section';
+ const heading=document.createElement('div');heading.className='row';
+ const title=document.createElement('h3');title.textContent='Extra coding workspace';
+ const add=document.createElement('button');add.type='button';add.textContent='+ Add new code editor';
+ heading.append(title,add);section.appendChild(heading);
+ const note=document.createElement('p');note.className='small';note.textContent='Need another place to experiment? Add as many independent Python editors as you need. Each editor has its own Run button and error explanation.';section.appendChild(note);
+ const editors=state.extraCodeEditors&&Array.isArray(state.extraCodeEditors[lessonIndex])?state.extraCodeEditors[lessonIndex]:[];
+ const list=document.createElement('div');list.style.display='grid';list.style.gap='12px';section.appendChild(list);
+ function createEditor(value){
+  const wrap=document.createElement('div');wrap.className='guide-box';
+  const label=document.createElement('label');label.textContent='Your additional Python code';
+  const area=document.createElement('textarea');area.className='code-editor';area.spellcheck=false;area.placeholder='Write Python code here...';area.value=value||'';
+  const actions=document.createElement('div');actions.className='actions';
+  const run=document.createElement('button');run.type='button';run.textContent='Run Python code';
+  const output=document.createElement('pre');output.className='run-output';output.textContent='Output will appear here.';
+  const diagnosis=document.createElement('p');diagnosis.className='small';diagnosis.setAttribute('aria-live','polite');diagnosis.textContent='Errors and suggested fixes will appear here if Python finds a problem.';
+  actions.appendChild(run);wrap.append(label,area,actions,output,diagnosis);list.appendChild(wrap);
+  area.addEventListener('input',()=>{state.extraCodeEditors=state.extraCodeEditors||{};state.extraCodeEditors[lessonIndex]=[...list.querySelectorAll('textarea')].map(x=>x.value);save()});
+  run.addEventListener('click',async()=>{
+   run.disabled=true;run.textContent='Running…';output.className='run-output';diagnosis.textContent='Running your code…';
+   try{
+    if(!dashboardPyodidePromise){dashboardPyodidePromise=(async()=>{if(!window.loadPyodide){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Could not load Python runtime. Check your internet connection.'));document.head.appendChild(sc)});}return await window.loadPyodide();})();}
+    const py=await dashboardPyodidePromise;py.globals.set('_dashboard_code',area.value);
+    const result=await py.runPythonAsync("import sys, io, traceback\\n_dashboard_out=io.StringIO()\\n_old=sys.stdout\\nsys.stdout=_dashboard_out\\n_error=''\\ntry:\\n exec(compile(_dashboard_code,'<extra-editor>','exec'),globals())\\nexcept Exception:\\n _error=traceback.format_exc()\\nfinally:\\n sys.stdout=_old\\n_result=_dashboard_out.getvalue()\\nif _error:\\n _result += ('\\n' if _result else '')+_error\\n_result if _result else 'Code ran successfully. (No printed output.)'");
+    output.textContent=result;const failed=String(result).includes('Traceback (most recent call last)');
+    output.className='run-output'+(failed?' error':'');
+    diagnosis.textContent=failed?explainPythonError(result):'No Python errors found. Your code ran successfully.';
+   }catch(err){output.textContent=err.message||String(err);output.className='run-output error';diagnosis.textContent='The Python runtime could not run this code. Check your internet connection and try again.'}
+   finally{run.disabled=false;run.textContent='Run Python code'}
+  });
+ }
+ editors.forEach(createEditor);
+ add.addEventListener('click',()=>{createEditor('');state.extraCodeEditors=state.extraCodeEditors||{};state.extraCodeEditors[lessonIndex]=[...list.querySelectorAll('textarea')].map(x=>x.value);save();list.lastElementChild?.querySelector('textarea')?.focus()});
+ panel.appendChild(section);
+}
+\nfunction showGuide(wi,di){
  const topic=weeks[wi][1][di], panel=document.getElementById('lessonGuide'), idx=wi*7+di;
  const links=resourceSets[wi].map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>`).join(' · ');
  const colab='https://colab.research.google.com/';
@@ -353,7 +409,7 @@ function showGuide(wi,di){
  panel.innerHTML=`<div class="row"><h3>Week 1 · Day 1: Python fundamentals</h3><span class="tag">30-minute interactive lesson</span></div>
  <p><b>Today’s outcome:</b> By the end, you can explain what Python is, create variables, identify common data types, and print values.</p>
  <div class="course-section"><h3>Part 1 — What is Python?</h3><p>Python is a general-purpose programming language. You write instructions in Python and the computer executes them. It is widely used for data analysis, automation, machine learning and AI because its syntax is readable and its ecosystem is large.</p><p><b>Key terms:</b> A <b>program</b> is a set of instructions. A <b>statement</b> is one instruction. A <b>value</b> is a piece of data such as <code>25</code> or <code>"hello"</code>.</p></div>
- <div class="course-section"><h3>Part 2 — Your first Python code</h3><p>Open Google Colab, choose <b>New notebook</b>, paste this code into a cell and press the play icon.</p><pre class="codebox">print("Hello, AI/ML world!")
+ <div class="course-section"><h3>Part 2 — Your first Python code</h3><p>Read this example, then edit and run it directly in the dashboard. You do not need to open another website for this beginner exercise.</p><pre class="codebox">print("Hello, AI/ML world!")
 print("I am learning Python")</pre><p><b>Try it yourself:</b> Edit this code and run it directly in the dashboard.</p><textarea id="day1ExampleEditor" class="code-editor" spellcheck="false">print("Hello, AI/ML world!")
 print("I am learning Python")</textarea><div class="actions"><button type="button" id="day1ExampleRun">Run Python code</button></div><pre id="day1ExampleOutput" class="run-output">Output will appear here.</pre><p><b>Explanation:</b> <code>print()</code> displays information in the output area. Text is placed inside quotation marks. Each line is a separate instruction.</p><a class="btn" href="${colab}" target="_blank" rel="noopener">Open Google Colab ↗</a></div>
  <div class="course-section"><h3>Part 3 — Variables and data types</h3><p>A variable is a named place to keep a value. The equals sign <code>=</code> assigns the value on its right to the name on its left.</p><pre class="codebox">router_name = "R1"
@@ -368,7 +424,7 @@ print(is_online)</pre><ul><li><code>"R1"</code> is a <b>string</b> (<code>str</c
 print(type(active_users))
 print(type(average_speed))
 print(type(is_online))</pre></div>
- <div class="course-section"><h3>Part 4 — Guided practice</h3><p>In Colab, create these variables using fictional information only:</p><ol><li><code>device_name</code> — a text value such as <code>"Switch-A"</code>.</li><li><code>connected_devices</code> — a whole number.</li><li><code>bandwidth_gbps</code> — a decimal number.</li><li><code>maintenance_required</code> — <code>True</code> or <code>False</code>.</li></ol><p>Print each value and its type. Then change one value and run the cell again.</p></div>
+ <div class="course-section"><h3>Part 4 — Guided practice</h3><p>In the coding workspace below, create these variables using fictional information only:</p><ol><li><code>device_name</code> — a text value such as <code>"Switch-A"</code>.</li><li><code>connected_devices</code> — a whole number.</li><li><code>bandwidth_gbps</code> — a decimal number.</li><li><code>maintenance_required</code> — <code>True</code> or <code>False</code>.</li></ol><p>Print each value and its type. Then change one value and run the cell again.</p></div>
  <div class="course-section"><h3>Part 5 — Your assignment</h3><p>Build a tiny fictional network summary. Create four variables: site name, number of connected devices, average bandwidth and whether the site is online. Print a readable summary sentence using those variables. Do not use real company or customer information.</p><pre class="codebox">site_name = "Training-Site"
 connected_devices = 18
 average_bandwidth = 72.5
@@ -377,7 +433,7 @@ is_online = True
 print("Site:", site_name)
 print("Devices:", connected_devices)
 print("Average bandwidth:", average_bandwidth, "Gbps")
-print("Online:", is_online)</pre><p><b>Your coding workspace:</b> Change the sample values, add your own lines, and run your assignment here.</p><textarea id="day1AssignmentEditor" class="code-editor" spellcheck="false">site_name = "Training-Site"
+print("Online:", is_online)</pre><p><b>Your coding workspace:</b> Change the sample values, add your own lines, or add another code editor below, then run your code here.</p><textarea id="day1AssignmentEditor" class="code-editor" spellcheck="false">site_name = "Training-Site"
 connected_devices = 18
 average_bandwidth = 72.5
 is_online = True
@@ -399,7 +455,7 @@ print("Online:", is_online)</textarea><div class="actions"><button type="button"
  <div class="quiz-q"><b>9. What does <code>is_online = True</code> store?</b><label><input type="radio" name="q9" value="a"> Text containing True</label><label><input type="radio" name="q9" value="b"> A Boolean value</label><label><input type="radio" name="q9" value="c"> A decimal number</label></div>
  <div class="quiz-q"><b>10. What is the purpose of a variable?</b><label><input type="radio" name="q10" value="a"> To give a name to a value</label><label><input type="radio" name="q10" value="b"> To display every line automatically</label><label><input type="radio" name="q10" value="c"> To replace Python functions</label></div>
  <button type="submit">Submit quiz</button></form><div id="quizResult" class="course-status" aria-live="polite">Complete the lesson and submit your answers to see your score.</div></div>
- <div class="course-section"><h3>Lesson completion</h3><label class="check"><input type="checkbox" id="studyDone"> <span>I studied the explanations and ran the code in Google Colab.</span></label><label class="check"><input type="checkbox" id="assignmentDone"> <span>I attempted the assignment and can explain my code.</span></label><p class="small">The lesson is marked complete automatically when both confirmations are checked and you pass the quiz with at least 4/5.</p><div id="completionStatus" class="course-status">Not completed yet.</div></div>`;
+ <div class="course-section"><h3>Lesson completion</h3><label class="check"><input type="checkbox" id="studyDone"> <span>I studied the explanations and ran the code in this dashboard.</span></label><label class="check"><input type="checkbox" id="assignmentDone"> <span>I attempted the assignment and can explain my code.</span></label><p class="small">The lesson is marked complete automatically when both confirmations are checked and you pass the quiz with at least 8/10.</p><div id="completionStatus" class="course-status">Not completed yet.</div></div>`;
  document.getElementById('day1ExampleRun').addEventListener('click',()=>runDashboardPython('day1ExampleEditor','day1ExampleOutput','day1ExampleRun',idx,false));
  document.getElementById('day1AssignmentRun').addEventListener('click',()=>runDashboardPython('day1AssignmentEditor','day1AssignmentOutput','day1AssignmentRun',idx,true));
  document.getElementById('day1CopyAssignment').addEventListener('click',()=>navigator.clipboard?.writeText(document.getElementById('day1AssignmentEditor').value).then(()=>{document.getElementById('day1AssignmentRunStatus').textContent='Code copied.'}).catch(()=>{document.getElementById('day1AssignmentRunStatus').textContent='Select and copy the code manually.'}));
@@ -413,7 +469,7 @@ print("Online:", is_online)</textarea><div class="actions"><button type="button"
  } else {
  renderFullCourseLesson(wi,di,idx,panel);
  }
- panel.scrollIntoView({behavior:'smooth',block:'start'});
+ addExtraCodeWorkspace(panel,idx);\n panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderRoadmap(){
  const root=document.getElementById("roadmap");root.innerHTML="";
