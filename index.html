@@ -389,7 +389,21 @@ function addExtraCodeWorkspace(panel,lessonIndex){
    try{
     if(!dashboardPyodidePromise){dashboardPyodidePromise=(async()=>{if(!window.loadPyodide){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Could not load Python runtime. Check your internet connection.'));document.head.appendChild(sc)});}return await window.loadPyodide();})();}
     const py=await dashboardPyodidePromise;py.globals.set('_dashboard_code',area.value);
-    const result=await py.runPythonAsync("import sys, io, traceback\n_dashboard_out=io.StringIO()\n_old=sys.stdout\nsys.stdout=_dashboard_out\n_error=''\ntry:\n exec(compile(_dashboard_code,'<extra-editor>','exec'),globals())\nexcept Exception:\n _error=traceback.format_exc()\nfinally:\n sys.stdout=_old\n_result=_dashboard_out.getvalue()\nif _error:\n _result += ('\n' if _result else '')+_error\n_result if _result else 'Code ran successfully. (No printed output.)'");
+    const result=await py.runPythonAsync(\`import sys, io, traceback
+_dashboard_out=io.StringIO()
+_old=sys.stdout
+sys.stdout=_dashboard_out
+_error=''
+try:
+ exec(compile(_dashboard_code,'<extra-editor>','exec'),globals())
+except Exception:
+ _error=traceback.format_exc()
+finally:
+ sys.stdout=_old
+_result=_dashboard_out.getvalue()
+if _error:
+ _result += ('\\n' if _result else '')+_error
+_result if _result else 'Code ran successfully. (No printed output.)'\`);
     output.textContent=result;const failed=String(result).includes('Traceback (most recent call last)');
     output.className='run-output'+(failed?' error':'');
     diagnosis.textContent=failed?explainPythonError(result):'No Python errors found. Your code ran successfully.';
