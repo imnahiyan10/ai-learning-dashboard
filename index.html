@@ -435,6 +435,8 @@ document.getElementById("exportNotes").addEventListener("click",()=>download("ai
 document.getElementById("importFile").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.done)||!Array.isArray(x.projects)||!Array.isArray(x.certs))throw Error("Invalid backup");state={...defaults,...x};save();render();alert("Progress restored successfully.")}catch(err){alert("Could not import this backup file.")}e.target.value=""});
 document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Reset all lessons, projects, certificates and notes? Export a backup first if you need one.")){state=structuredClone(defaults);save();render()}});
 render();
+// Open the first lesson automatically so the coding workspace is visible on page load.
+showGuide(0,0);
 </script>
 </body>
 </html>
