@@ -354,7 +354,8 @@ function showGuide(wi,di){
  <p><b>Today’s outcome:</b> By the end, you can explain what Python is, create variables, identify common data types, and print values.</p>
  <div class="course-section"><h3>Part 1 — What is Python?</h3><p>Python is a general-purpose programming language. You write instructions in Python and the computer executes them. It is widely used for data analysis, automation, machine learning and AI because its syntax is readable and its ecosystem is large.</p><p><b>Key terms:</b> A <b>program</b> is a set of instructions. A <b>statement</b> is one instruction. A <b>value</b> is a piece of data such as <code>25</code> or <code>"hello"</code>.</p></div>
  <div class="course-section"><h3>Part 2 — Your first Python code</h3><p>Open Google Colab, choose <b>New notebook</b>, paste this code into a cell and press the play icon.</p><pre class="codebox">print("Hello, AI/ML world!")
-print("I am learning Python")</pre><p><b>Explanation:</b> <code>print()</code> displays information in the output area. Text is placed inside quotation marks. Each line is a separate instruction.</p><a class="btn" href="${colab}" target="_blank" rel="noopener">Open Google Colab ↗</a></div>
+print("I am learning Python")</pre><p><b>Try it yourself:</b> Edit this code and run it directly in the dashboard.</p><textarea id="day1ExampleEditor" class="code-editor" spellcheck="false">print("Hello, AI/ML world!")
+print("I am learning Python")</textarea><div class="actions"><button type="button" id="day1ExampleRun">Run Python code</button></div><pre id="day1ExampleOutput" class="run-output">Output will appear here.</pre><p><b>Explanation:</b> <code>print()</code> displays information in the output area. Text is placed inside quotation marks. Each line is a separate instruction.</p><a class="btn" href="${colab}" target="_blank" rel="noopener">Open Google Colab ↗</a></div>
  <div class="course-section"><h3>Part 3 — Variables and data types</h3><p>A variable is a named place to keep a value. The equals sign <code>=</code> assigns the value on its right to the name on its left.</p><pre class="codebox">router_name = "R1"
 active_users = 25
 average_speed = 48.5
@@ -376,7 +377,15 @@ is_online = True
 print("Site:", site_name)
 print("Devices:", connected_devices)
 print("Average bandwidth:", average_bandwidth, "Gbps")
-print("Online:", is_online)</pre></div>
+print("Online:", is_online)</pre><p><b>Your coding workspace:</b> Change the sample values, add your own lines, and run your assignment here.</p><textarea id="day1AssignmentEditor" class="code-editor" spellcheck="false">site_name = "Training-Site"
+connected_devices = 18
+average_bandwidth = 72.5
+is_online = True
+
+print("Site:", site_name)
+print("Devices:", connected_devices)
+print("Average bandwidth:", average_bandwidth, "Gbps")
+print("Online:", is_online)</textarea><div class="actions"><button type="button" id="day1AssignmentRun">Run Python code</button><button type="button" class="secondary" id="day1CopyAssignment">Copy code</button></div><pre id="day1AssignmentOutput" class="run-output">Your output will appear here.</pre><p id="day1AssignmentRunStatus" class="small">Run your assignment code to practise. Your code stays in this lesson while the page remains open.</p></div>
  <div class="course-section"><h3>Part 6 — Ten-question knowledge check</h3><p class="small">Choose one answer for each question. You need at least 8 out of 10 to pass. You can retry as often as you need.</p>
  <form id="day1Quiz">
  <div class="quiz-q"><b>1. Which Python function displays output?</b><label><input type="radio" name="q1" value="a"> display_text()</label><label><input type="radio" name="q1" value="b"> print()</label><label><input type="radio" name="q1" value="c"> output()</label></div>
@@ -391,6 +400,10 @@ print("Online:", is_online)</pre></div>
  <div class="quiz-q"><b>10. What is the purpose of a variable?</b><label><input type="radio" name="q10" value="a"> To give a name to a value</label><label><input type="radio" name="q10" value="b"> To display every line automatically</label><label><input type="radio" name="q10" value="c"> To replace Python functions</label></div>
  <button type="submit">Submit quiz</button></form><div id="quizResult" class="course-status" aria-live="polite">Complete the lesson and submit your answers to see your score.</div></div>
  <div class="course-section"><h3>Lesson completion</h3><label class="check"><input type="checkbox" id="studyDone"> <span>I studied the explanations and ran the code in Google Colab.</span></label><label class="check"><input type="checkbox" id="assignmentDone"> <span>I attempted the assignment and can explain my code.</span></label><p class="small">The lesson is marked complete automatically when both confirmations are checked and you pass the quiz with at least 4/5.</p><div id="completionStatus" class="course-status">Not completed yet.</div></div>`;
+ document.getElementById('day1ExampleRun').addEventListener('click',()=>runDashboardPython('day1ExampleEditor','day1ExampleOutput','day1ExampleRun',idx,false));
+ document.getElementById('day1AssignmentRun').addEventListener('click',()=>runDashboardPython('day1AssignmentEditor','day1AssignmentOutput','day1AssignmentRun',idx,true));
+ document.getElementById('day1CopyAssignment').addEventListener('click',()=>navigator.clipboard?.writeText(document.getElementById('day1AssignmentEditor').value).then(()=>{document.getElementById('day1AssignmentRunStatus').textContent='Code copied.'}).catch(()=>{document.getElementById('day1AssignmentRunStatus').textContent='Select and copy the code manually.'}));
+ if(state.assignmentRuns&&state.assignmentRuns[idx])document.getElementById('day1AssignmentRunStatus').textContent='You have run assignment code successfully in this browser.';
  const quiz=document.getElementById('day1Quiz');quiz.addEventListener('submit',e=>{e.preventDefault();const key={q1:'b',q2:'c',q3:'a',q4:'b',q5:'a',q6:'a',q7:'b',q8:'a',q9:'b',q10:'a'};let score=0;Object.keys(key).forEach(k=>{if(new FormData(quiz).get(k)===key[k])score++});state.quizScores=state.quizScores||{};state.quizScores[idx]=score;save();document.getElementById('quizResult').innerHTML=`<b>Your score: ${score}/10.</b> ${score>=8?'You passed! Now complete both lesson confirmations.':'You need at least 8/10. Review the explanations and try again.'}<p class="small">Review: print() displays output; 42 is an integer; quoted text is a string; False without quotes is a Boolean; = assigns a value; type() checks a value's type; 72.5 is a float; site_name is a valid identifier; True is Boolean; variables give names to values.</p>`;updateDay1Completion()});
  ['studyDone','assignmentDone'].forEach(id=>document.getElementById(id).addEventListener('change',updateDay1Completion));
  function updateDay1Completion(){const score=(state.quizScores||{})[idx]||0,ready=score>=8&&document.getElementById('studyDone').checked&&document.getElementById('assignmentDone').checked;if(ready&&!state.done[idx]){state.done[idx]=true;save();renderRoadmap();fillSelect()}document.getElementById('completionStatus').textContent=state.done[idx]?'Completed — your dashboard progress has been updated automatically.':'Complete both confirmations and pass the quiz (8/10 or higher) to finish this lesson.'}
