@@ -347,10 +347,10 @@ function renderFullCourseLesson(wi,di,idx,panel){
 
 
 function explainPythonError(tracebackText){
- const lines=String(tracebackText).trim().split('\\n');
+ const lines=String(tracebackText).trim().split('\n');
  const last=lines[lines.length-1]||'';
  const type=(last.match(/^([A-Za-z_][A-Za-z0-9_]*Error|[A-Za-z_][A-Za-z0-9_]*Exception):/)||[])[1]||'Python error';
- const detail=last.replace(/^[A-Za-z_][A-Za-z0-9_]*(?:Error|Exception):\\s*/,'');
+ const detail=last.replace(/^[A-Za-z_][A-Za-z0-9_]*(?:Error|Exception):\s*/,'');
  const help={
   SyntaxError:'Python could not understand the code structure. Check spelling, missing colons (:), brackets, commas and quotation marks.',
   IndentationError:'The spaces at the start of a line are inconsistent. Align code blocks and use four spaces for each indentation level.',
@@ -363,7 +363,7 @@ function explainPythonError(tracebackText){
   ModuleNotFoundError:'Python could not find an imported library. This browser runner has a limited set of packages; use Colab for larger third-party libraries.',
   ImportError:'Python could not import the requested item. Check the library name and whether that package is available in this runtime.'
  };
- return 'Error type: '+type+'\\nWhat it means: '+(help[type]||'Python stopped because of the error shown above. Read the final traceback line first, then check the file and line mentioned immediately above it.')+'\\nError detail: '+detail+'\\nTip: Fix the first reported error, run the code again, and then check whether another error remains.';
+ return 'Error type: '+type+'\nWhat it means: '+(help[type]||'Python stopped because of the error shown above. Read the final traceback line first, then check the file and line mentioned immediately above it.')+'\nError detail: '+detail+'\nTip: Fix the first reported error, run the code again, and then check whether another error remains.';
 }
 function addExtraCodeWorkspace(panel,lessonIndex){
  const section=document.createElement('div');section.className='course-section';
@@ -389,7 +389,7 @@ function addExtraCodeWorkspace(panel,lessonIndex){
    try{
     if(!dashboardPyodidePromise){dashboardPyodidePromise=(async()=>{if(!window.loadPyodide){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Could not load Python runtime. Check your internet connection.'));document.head.appendChild(sc)});}return await window.loadPyodide();})();}
     const py=await dashboardPyodidePromise;py.globals.set('_dashboard_code',area.value);
-    const result=await py.runPythonAsync("import sys, io, traceback\\n_dashboard_out=io.StringIO()\\n_old=sys.stdout\\nsys.stdout=_dashboard_out\\n_error=''\\ntry:\\n exec(compile(_dashboard_code,'<extra-editor>','exec'),globals())\\nexcept Exception:\\n _error=traceback.format_exc()\\nfinally:\\n sys.stdout=_old\\n_result=_dashboard_out.getvalue()\\nif _error:\\n _result += ('\\n' if _result else '')+_error\\n_result if _result else 'Code ran successfully. (No printed output.)'");
+    const result=await py.runPythonAsync("import sys, io, traceback\n_dashboard_out=io.StringIO()\n_old=sys.stdout\nsys.stdout=_dashboard_out\n_error=''\ntry:\n exec(compile(_dashboard_code,'<extra-editor>','exec'),globals())\nexcept Exception:\n _error=traceback.format_exc()\nfinally:\n sys.stdout=_old\n_result=_dashboard_out.getvalue()\nif _error:\n _result += ('\n' if _result else '')+_error\n_result if _result else 'Code ran successfully. (No printed output.)'");
     output.textContent=result;const failed=String(result).includes('Traceback (most recent call last)');
     output.className='run-output'+(failed?' error':'');
     diagnosis.textContent=failed?explainPythonError(result):'No Python errors found. Your code ran successfully.';
