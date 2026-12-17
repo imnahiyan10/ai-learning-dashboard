@@ -51,20 +51,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid,.lesson-list,.list-check,.guide-grid{grid-template-columns:1fr}.card{padding:14px}header{padding:24px 18px}}
 
-.course-language{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:10px 12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:10px}.course-language label{font-weight:650;font-size:14px}.course-language select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#172033;min-width:190px}.course-language button{padding:8px 14px;border:0;border-radius:7px;background:#fff;color:#17427a;font-weight:700;cursor:pointer}.course-language small{color:#e2e8f0}
 </style>
 </head>
 <body>
 <header>
   <h1>My AI Learning Dashboard</h1>
   <p>24-week journey · 30 minutes a day · Learn by building</p>
-  <div class="course-language">
-    <label for="courseLanguage">Language / ভাষা</label>
-    <select id="courseLanguage" aria-label="Choose dashboard language">
-      <option value="en">English</option><option value="bn">বাংলা (Bangla)</option>
-    </select>
-    <small id="languageNote">Choose English or Bangla. Week 1 lessons are bilingual; other weeks are being translated.</small>
-  </div>
 </header>
 <main>
   <div class="dashboard-layout">
@@ -134,9 +126,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
   <footer>AI/ML Learning Programme · Personal tracker · 24 weeks · 168 lesson-days</footer>
 </main>
 <script>
-let currentLanguage=localStorage.getItem("aiLearningDashboardLanguageV1")==="bn"?"bn":"en";
-function applyLanguage(){document.documentElement.lang=currentLanguage==="bn"?"bn":"en";const sel=document.getElementById("courseLanguage");if(sel)sel.value=currentLanguage;const note=document.getElementById("languageNote");if(note)note.textContent=currentLanguage==="bn"?"বাংলা বা English বেছে নিন। Week 1-এর lesson বাংলা ও English-এ আছে; বাকি সপ্তাহগুলোর অনুবাদ পর্যায়ক্রমে যোগ হবে।":"Choose English or Bangla. Week 1 lessons are bilingual; other weeks are being translated.";const map=currentLanguage==="bn"?{ "My AI Learning Dashboard":"আমার AI Learning Dashboard","24-week journey · 30 minutes a day · Learn by building":"২৪ সপ্তাহের যাত্রা · প্রতিদিন ৩০ মিনিট · তৈরি করতে করতে শিখুন","Course contents":"কোর্সের বিষয়সমূহ","Choose any week or day to jump to its lesson.":"যেকোনো সপ্তাহ বা দিন বেছে lesson-এ যান।","Overall progress":"সামগ্রিক অগ্রগতি","Current position":"বর্তমান অবস্থান","Projects completed":"সম্পন্ন project","Certificates earned":"অর্জিত certificate","Daily learning log":"দৈনিক শেখার হিসাব","Select a lesson to mark complete":"সম্পন্ন করার জন্য lesson বেছে নিন","Mark lesson complete":"Lesson সম্পন্ন হিসেবে চিহ্নিত করুন","Your daily lesson guide":"আপনার দৈনিক lesson guide","24-week roadmap & lesson checklist":"২৪ সপ্তাহের roadmap ও lesson checklist","Project portfolio tracker":"Project portfolio tracker","Certificate tracker":"Certificate tracker","Weekly review & learning notes":"সাপ্তাহিক পর্যালোচনা ও শেখার নোট","Data backup & portability":"Data backup ও স্থানান্তর","Strengths:":"আমি যা ভালো বুঝেছি:","Weak areas to revise":"যেসব বিষয়ে আবার অনুশীলন দরকার","Next assignment / next action":"পরবর্তী assignment / কাজ"}:{};document.querySelectorAll("h1,h2,h3,p,small,label,button,footer").forEach(el=>{if(el.children.length===0){if(!el.dataset.originalText)el.dataset.originalText=el.textContent;const original=el.dataset.originalText.trim();el.textContent=currentLanguage==="bn"?(map[original]||el.dataset.originalText):el.dataset.originalText;}});}
-document.getElementById("courseLanguage").addEventListener("change",e=>{currentLanguage=e.target.value==="bn"?"bn":"en";localStorage.setItem("aiLearningDashboardLanguageV1",currentLanguage);applyLanguage();const active=document.querySelector("#lessonGuide");if(active)showGuide(window.currentWeekIndex||0,window.currentDayIndex||0);});
 \nconst weeks = [
 ["Python foundations",["Python overview and first program","Variables and naming","Numbers, strings and booleans","Type conversion and basic operators","Input, output and simple calculations","Mini exercise: network information program","Revision and quiz"]],
 ["Python problem solving",["Comparison and logical operators","if / elif / else","for loops","while loops","break, continue and range","Functions and return values","Revision and coding challenge"]],
