@@ -61,8 +61,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 <main>
   <div class="dashboard-layout">
     <aside class="course-sidebar" aria-label="Course navigation">
-      <h2>Course contents</h2>
-      <p class="small">Choose any week or day to jump to its lesson.</p>
+      <h2>Course content</h2>
+      <p class="small">Choose a week and day to open the matching lesson guide.</p>
       <div id="courseNav"></div>
     </aside>
     <div class="dashboard-content">
@@ -76,10 +76,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
   <section class="card">
     <div class="row"><h2>Daily learning log</h2><span class="tag">30 minutes / day</span></div>
     <div class="row">
-      <div style="flex:1;min-width:220px"><label for="lessonSelect">Select a lesson to mark complete</label><select id="lessonSelect"></select></div>
+      <div style="flex:1;min-width:220px"><label for="lessonSelect">Select a lesson to open</label><select id="lessonSelect"></select></div>
       <button id="completeBtn">Mark lesson complete</button>
     </div>
-    <p class="small">Mark a lesson complete only after you have studied it and attempted its exercise. You can undo completion in the roadmap below.</p>
+    <p class="small">This list contains lessons not yet completed. Select one to open its guide. Completion is recorded automatically after you meet that lesson’s requirements; use the roadmap to review or undo completed lessons.</p>
   </section>
 
   <section class="card">
@@ -392,8 +392,8 @@ function buildGuidedAssignment(wi,di,m,topic){
 }
 
 function renderFullCourseLesson(wi,di,idx,panel){
- const assignment=buildGuidedAssignment(wi,di,m,topic);
  const m=weekTeaching[wi], topic=weeks[wi][1][di];
+ const assignment=buildGuidedAssignment(wi,di,m,topic);
  const links=resourceSets[wi].map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>`).join(' · ');
  const quizItems=[
   [`What is the central purpose of ${topic}?`,[
@@ -572,7 +572,7 @@ function showGuide(wi,di){window.currentWeekIndex=wi;window.currentDayIndex=di;
  const links=resourceSets[wi].map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>`).join(' · ');
  const colab='https://colab.research.google.com/';
  if(wi===0 && di===0){
- panel.innerHTML=`<div class="row"><h3>Week 1 · Day 1: Python fundamentals</h3><span class="tag">30-minute interactive lesson</span></div>
+ panel.innerHTML=`<div class="row"><h3>Week 1 · Day 1: ${esc(topic)}</h3><span class="tag">30-minute interactive lesson</span></div>
  <p><b>Today’s outcome:</b> By the end, you can explain what Python is, create variables, identify common data types, and print values.</p>
  <div class="course-section"><h3>Part 1 — What is Python?</h3><p>Python is a general-purpose programming language. You write instructions in Python and the computer executes them. It is widely used for data analysis, automation, machine learning and AI because its syntax is readable and its ecosystem is large.</p><p><b>Key terms:</b> A <b>program</b> is a set of instructions. A <b>statement</b> is one instruction. A <b>value</b> is a piece of data such as <code>25</code> or <code>"hello"</code>.</p></div>
  <div class="course-section"><h3>Part 2 — Your first Python code</h3><p>Read this example, then edit and run it directly in the dashboard. You do not need to open another website for this beginner exercise.</p><pre class="codebox">print("Hello, AI/ML world!")
@@ -688,7 +688,7 @@ function renderCourseNav(){
 function render(){renderStats();renderCourseNav();renderRoadmap();renderChecks("projects",projects,state.projects,"projects",projectWeeks);renderChecks("certificates",certs,state.certs,"certs");fillSelect();["strengths","weaknesses","nextSteps"].forEach(k=>document.getElementById(k).value=state[k]||"")}
 
 document.getElementById("lessonSelect").addEventListener("change",e=>{let idx=Number(e.target.value);if(Number.isInteger(idx)){showGuide(Math.floor(idx/7),idx%7)}});
-document.getElementById("completeBtn").textContent="Open lesson";document.getElementById("completeBtn").addEventListener("click",()=>{let idx=Number(document.getElementById("lessonSelect").value);if(Number.isInteger(idx)&&idx>=0)showGuide(Math.floor(idx/7),idx%7)});
+document.getElementById("completeBtn").textContent="Open selected lesson";document.getElementById("completeBtn").addEventListener("click",()=>{let idx=Number(document.getElementById("lessonSelect").value);if(Number.isInteger(idx)&&idx>=0)showGuide(Math.floor(idx/7),idx%7)});
 ["strengths","weaknesses","nextSteps"].forEach(k=>document.getElementById(k).addEventListener("input",e=>{state[k]=e.target.value;save()}));
 function download(name,content,type){let a=document.createElement("a"),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 document.getElementById("exportBtn").addEventListener("click",()=>download("ai-learning-progress-backup.json",JSON.stringify(state,null,2),"application/json"));
